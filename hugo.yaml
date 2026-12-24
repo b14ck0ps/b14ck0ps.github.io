@@ -3,11 +3,19 @@ locale: "en-us"
 title: "Ajran | Software Engineer"
 theme: hugo-profile
 
+outputFormats:
+  terminal: # feed for terminal.ajran.dev, see layouts/index.terminal.json
+    mediaType: "application/json"
+    baseName: "terminal"
+    isPlainText: true
+    notAlternative: true
+
 outputs:
   home:
     - "HTML"
     - "RSS"
     - "JSON"
+    - "terminal"
   page:
     - "HTML"
     - "RSS"
@@ -146,6 +154,8 @@ params:
           url: https://github.com/b14ck0ps
         - icon: fab fa-linkedin
           url: https://linkedin.com/in/azran
+        - icon: fas fa-terminal
+          url: https://terminal.ajran.dev
       # customIcons:
       #   - icon: /fav.png
       #     url: "https://example.com"

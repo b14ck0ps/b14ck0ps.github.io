@@ -1,0 +1,45 @@
+{{- /* Public feed for terminal.ajran.dev. Every field is listed by hand so nothing else in the params is published. */ -}}
+{{- $p := site.Params -}}
+{{- $posts := slice -}}
+{{- range (where site.RegularPages "Section" "blogs").ByDate.Reverse -}}
+  {{- $posts = $posts | append (dict
+    "slug" (path.Base .RelPermalink)
+    "title" .Title
+    "date" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "tags" (.Params.tags | default slice)
+    "description" (.Params.description | default "")
+    "url" .Permalink
+    "body" .RawContent) -}}
+{{- end -}}
+{{- $links := slice -}}
+{{- range $p.hero.socialLinks.fontAwesomeIcons -}}{{- $links = $links | append .url -}}{{- end -}}
+{{- $experience := slice -}}
+{{- range $p.experience.items -}}
+  {{- $experience = $experience | append (dict "title" .job "company" .company "url" .companyUrl "date" .date "body" .content) -}}
+{{- end -}}
+{{- $education := slice -}}
+{{- range $p.education.items -}}
+  {{- $education = $education | append (dict "title" .title "school" .school.name "date" .date "gpa" .GPA "body" .content) -}}
+{{- end -}}
+{{- $achievements := slice -}}
+{{- range $p.achievements.items -}}
+  {{- $achievements = $achievements | append (dict "title" .title "url" .url "body" .content) -}}
+{{- end -}}
+{{- $projects := slice -}}
+{{- range $p.projects.items -}}
+  {{- $projects = $projects | append (dict "title" .title "url" .featured.link "tags" .badges "body" .content) -}}
+{{- end -}}
+{{- dict
+  "version" 1
+  "profile" (dict
+    "name" $p.hero.title
+    "role" $p.hero.subtitle
+    "about" $p.about.content
+    "skills" $p.about.skills.items
+    "resume" $p.hero.button.url
+    "links" $links
+    "experience" $experience
+    "education" $education
+    "achievements" $achievements)
+  "projects" $projects
+  "posts" $posts | jsonify -}}
