@@ -333,6 +333,41 @@ params:
     enable: true
     # title: "Custom Name"
     items:
+      - title: nopCommerce Connector
+        content: "My first AppSource release, built at Brain Station 23 and published by nopStation. Syncs products, customers, inventory, orders, shipments and returns between nopCommerce and Business Central."
+        image: /images/projects/nopcommerce/connector.svg
+        featured:
+          name: AppSource
+          link: https://marketplace.microsoft.com/en-us/product/PUBID.brainstation23plc1786702821872%7CAID.nopcommerce_connector_by_nopstation%7CPAPPID.6bc97d71-15ed-4b8b-91a2-05e39b5196a6
+        badges:
+          - "AL"
+          - "Business Central"
+          - "AppSource"
+          - "nopCommerce"
+
+      - title: B2B nopCommerce Connector
+        content: "Business Central app for B2B stores: branches, group and special pricing, discounts, warehouse stock, and quote-to-order conversion."
+        image: /images/projects/nopcommerce/b2b-connector.svg
+        featured:
+          name: AppSource
+          link: https://marketplace.microsoft.com/en-us/product/PUBID.brainstation23plc1786702821872%7CAID.b2b_nopcommerce_connector_by_nopstation%7CPAPPID.3a5daff3-bb40-4285-b0f6-afd2f53642f1
+        badges:
+          - "AL"
+          - "Business Central"
+          - "AppSource"
+          - "nopCommerce"
+
+      - title: Business Central Connector for nopCommerce
+        content: "The nopCommerce side: a plugin that runs scheduled product, customer and discount sync from Business Central, with staging dashboards and retries."
+        image: /images/projects/nopcommerce/plugin.svg
+        featured:
+          name: nopStation
+          link: https://www.nop-station.com/business-central-connector-plugin-for-nopcommerce
+        badges:
+          - "nopCommerce"
+          - ".NET"
+          - "Business Central"
+
       - title: Issue Tracker
         content: Simple Issue tracker, made with NextJS14, Prisma, Postgres, RadixUI & tailwindcss. Using Docker to host on azure.
         image: /images/projects/issuetraker/issueDashboard.png
