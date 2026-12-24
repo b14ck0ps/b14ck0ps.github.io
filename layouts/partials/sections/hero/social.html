@@ -1,0 +1,43 @@
+<span>
+    {{ range .Site.Params.hero.socialLinks.fontAwesomeIcons }}
+    <span class="px-1">
+        <a href="{{ .url }}" target="_blank" class="btn social-icon">
+            <i class="{{ .icon }}"></i>
+        </a>
+    </span>
+    {{ end }}
+
+    {{ range .Site.Params.hero.socialLinks.customIcons }}
+    <span class="px-1">
+        <a href="{{ .url }}" target="_blank" class="btn social-icon">
+            <img src="{{ .icon }}">
+        </a>
+    </span>
+    {{ end }}
+</span>
+{{/* Added to the theme's social row: a mini terminal that types its own command. */}}
+<a href="https://terminal.ajran.dev" target="_blank" rel="noopener" class="term-link">
+    <span aria-hidden="true" class="term-prompt">~$</span>
+    <span class="term-cmd">open my terminal</span><span aria-hidden="true" class="term-caret"></span>
+</a>
+<style>
+    @property --term-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    /* the border is the black hole's disk, slowly orbiting */
+    #hero .term-link {
+        display: inline-flex; align-items: center; gap: .6ch; vertical-align: middle;
+        margin: 50px .25rem 0; padding: .45rem 1rem; white-space: nowrap; text-decoration: none; /* 50px: same as the theme's icons */
+        font: .9rem/1.5 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+        color: #cdd6f4; border: 2px solid transparent; border-radius: 8px;
+        background: linear-gradient(#11111b, #11111b) padding-box,
+            conic-gradient(from var(--term-spin), #45475a, #fab387, #f9e2af, #45475a 45%, #45475a) border-box;
+        animation: term-spin 4s linear infinite;
+    }
+    #hero .term-link:hover, #hero .term-link:focus-visible { color: #fff; text-decoration: none; box-shadow: 0 0 18px rgba(250, 179, 135, .45); }
+    .term-prompt { color: #a6e3a1; }
+    .term-cmd { display: inline-block; overflow: hidden; width: 16ch; animation: term-type 1.6s steps(16) 1s backwards; }
+    .term-caret { width: 1ch; height: 1.1em; background: #fab387; animation: term-blink 1s steps(1) infinite; }
+    @keyframes term-spin { to { --term-spin: 360deg; } }
+    @keyframes term-type { from { width: 0; } }
+    @keyframes term-blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #hero .term-link, .term-cmd, .term-caret { animation: none; } }
+</style>
